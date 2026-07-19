@@ -1,14 +1,11 @@
 # 🧠 Exam Sense AI — The Intuition Engine  
 > **“Don’t memorize. Understand.”**
 
-**Created by: SAHIL RIZVI**
+**Created by: SAHIL RIZVI and SULEMAN KHAN**
 
-**Live Demo:** [https://exam-sense-core.vercel.app](https://exam-sense-core.vercel.app)
-
-[![Vercel Deployment](https://img.shields.io/badge/Vercel-Deployed-6366f1?style=flat-square&logo=vercel)](https://exam-sense-core.vercel.app)  
+**Live Demo:** [https://exam-sense-core.vercel.app](https://exam-sense-core.vercel.app) 
 
 ---
-
 ## 🚀 What Is Exam Sense AI?
 
 Exam Sense AI is **not** a traditional AI tutor.
@@ -215,7 +212,7 @@ app.py       → Streamlit UI + RAG logic
 
 **Core intuition source:** 3Blue1Brown open educational content
 
-**Developed by:** Suleman Khan
+**Developed by:** Suleman Khan And Sahil Rizvi 
 
 ```
 
