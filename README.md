@@ -1,6 +1,12 @@
 # 🧠 Exam Sense AI — The Intuition Engine  
 > **“Don’t memorize. Understand.”**
 
+**Created by: SAHIL RIZVI**
+
+**Live Demo:** [https://exam-sense-core.vercel.app](https://exam-sense-core.vercel.app)
+
+[![Vercel Deployment](https://img.shields.io/badge/Vercel-Deployed-6366f1?style=flat-square&logo=vercel)](https://exam-sense-core.vercel.app)  
+
 ---
 
 ## 🚀 What Is Exam Sense AI?
@@ -147,6 +153,35 @@ python engine.py
 
 ### 5. Run the App
 
+Choose one of the two user interfaces:
+
+#### Option A: Sleek Web App (Vercel Mode) - Recommended
+A beautiful, glassmorphic dark-mode web application that runs serverless on Vercel.
+
+**Local Development:**
+1. Install the Vercel CLI globally (if you haven't already):
+   ```bash
+   npm install -g vercel
+   ```
+2. Start the local serverless environment:
+   ```bash
+   vercel dev
+   ```
+   Open `http://localhost:3000` to interact with the web app.
+
+**Production Deployment:**
+1. Log in to Vercel:
+   ```bash
+   vercel login
+   ```
+2. Deploy the app:
+   ```bash
+   vercel --prod
+   ```
+3. Set your `GEMINI_API_KEY` in the project settings on Vercel Dashboard (or enter it in the browser UI settings fallback!).
+
+#### Option B: Streamlit App (Classic)
+The original Streamlit prototype.
 ```bash
 streamlit run app.py
 ```

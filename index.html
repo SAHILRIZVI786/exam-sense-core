@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Sense AI — The Intuition Engine</title>
+    <meta name="description" content="An AI-powered socratic physics and math intuition engine that explains complex concepts using analogies and stories.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="stars-container"></div>
+    
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <span class="logo-emoji">🧠</span>
+                <h1 class="logo-title">Exam Sense <span class="accent-text">AI</span></h1>
+            </div>
+            <p class="app-subtitle">The Intuition Engine | Socratic Physics & Math Mentor</p>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- Search Card -->
+            <div class="glass-card search-card">
+                <div class="card-glow"></div>
+                <h2 class="section-title">What concept is confusing you?</h2>
+                <div class="search-form-group">
+                    <div class="input-wrapper">
+                        <i data-lucide="help-circle" class="input-icon"></i>
+                        <input type="text" id="concept-query" placeholder="e.g. Why is euler's number useful?" autocomplete="off">
+                    </div>
+                    <button id="search-btn" class="btn btn-primary">
+                        <span>Retrieve Intuition</span>
+                        <i data-lucide="sparkles" class="btn-icon"></i>
+                    </button>
+                </div>
+
+                <!-- Suggestions -->
+                <div class="suggestions-container">
+                    <span class="suggestion-label">Try asking:</span>
+                    <div class="suggestions-list">
+                        <button class="suggestion-tag">Euler's number</button>
+                        <button class="suggestion-tag">Derivative</button>
+                        <button class="suggestion-tag">Neural Network</button>
+                        <button class="suggestion-tag">Matrix multiplication</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loader -->
+            <div id="loader" class="loader-container hidden">
+                <div class="spinner">
+                    <div class="spinner-dot"></div>
+                    <div class="spinner-dot"></div>
+                    <div class="spinner-dot"></div>
+                </div>
+                <p class="loader-text">Searching the archives of intuition...</p>
+            </div>
+
+            <!-- Results Card -->
+            <div id="results-card" class="glass-card results-card hidden">
+                <div class="card-glow results-glow"></div>
+                
+                <div class="results-header">
+                    <div class="badge">
+                        <i data-lucide="check-circle" class="badge-icon"></i>
+                        <span>Insight Retrieved</span>
+                    </div>
+                    <h3 id="matched-topic" class="topic-title">Calculus Limits</h3>
+                </div>
+
+                <!-- Main Socratic Explanation -->
+                <div class="explanation-area">
+                    <h4 class="sub-header"><i data-lucide="message-square-quote"></i> Socratic Intuition</h4>
+                    <div id="socratic-explanation" class="markdown-content">
+                        <!-- Content will be injected here -->
+                    </div>
+                </div>
+
+                <!-- Socratic Question Box -->
+                <div id="socratic-question-box" class="question-callout hidden">
+                    <div class="callout-icon-wrapper">
+                        <i data-lucide="compass" class="callout-icon"></i>
+                    </div>
+                    <div class="callout-content">
+                        <h5>Reflective Challenge</h5>
+                        <p id="socratic-question-text"></p>
+                    </div>
+                </div>
+
+                <!-- Original Story Source Drawer -->
+                <div class="source-drawer">
+                    <button id="toggle-source-btn" class="drawer-header-btn">
+                        <span>See Original Source Analogy</span>
+                        <i data-lucide="chevron-down" id="drawer-arrow"></i>
+                    </button>
+                    <div id="source-content" class="drawer-body hidden">
+                        <div class="meta-info">
+                            <span id="source-lesson"><i data-lucide="book-open"></i> Source: 3Blue1Brown</span>
+                        </div>
+                        <p id="raw-story-text" class="raw-text"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Error Card -->
+            <div id="error-card" class="glass-card error-card hidden">
+                <i data-lucide="alert-triangle" class="error-icon"></i>
+                <h4>Search Error</h4>
+                <p id="error-message">Could not retrieve explanation. Please check your network and try again.</p>
+            </div>
+        </main>
+
+        <!-- Sidebar / Drawer: History -->
+        <section class="history-section">
+            <div class="history-header">
+                <h3 class="history-title"><i data-lucide="history"></i> Recent Queries</h3>
+                <button id="clear-history-btn" class="btn btn-text hidden" title="Clear all history">Clear</button>
+            </div>
+            <div id="history-list" class="history-list empty">
+                <span class="empty-state">No recent queries. Your search history will appear here.</span>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <div class="footer-divider"></div>
+            <div class="footer-layout">
+                <p class="credits">Built by Sahil Rizvi | Socratic Voice: Ashish Kapoor</p>
+                <div class="footer-actions">
+                    <button id="settings-toggle" class="btn-icon-only" title="API Settings">
+                        <i data-lucide="settings"></i>
+                    </button>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- API Key Settings Modal -->
+    <div id="settings-modal" class="modal-overlay hidden">
+        <div class="modal-content glass-card">
+            <div class="modal-header">
+                <h3><i data-lucide="key"></i> Gemini API Key Settings</h3>
+                <button id="close-modal-btn" class="btn-icon-only"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <p>By default, the server's API key is used. If you want to use your own Google Gemini API key, paste it here. It is saved locally in your browser.</p>
+                <div class="input-wrapper">
+                    <i data-lucide="shield-check" class="input-icon"></i>
+                    <input type="password" id="custom-api-key" placeholder="AIzaSy..." autocomplete="off">
+                </div>
+                <div class="modal-actions">
+                    <button id="clear-key-btn" class="btn btn-text">Clear Custom Key</button>
+                    <button id="save-key-btn" class="btn btn-primary">Save Key</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rate Limit Modal -->
+    <div id="limit-modal" class="modal-overlay hidden">
+        <div class="modal-content glass-card">
+            <div class="modal-header" style="color: var(--danger);">
+                <h3><i data-lucide="alert-triangle"></i> Daily Limit Reached</h3>
+                <button id="close-limit-modal-btn" class="btn-icon-only"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <p>You have used your 15 free prompts for today! Exam Sense AI operates on a shared API key which has strict usage limits.</p>
+                <p style="margin-top: 10px; color: var(--text-secondary); font-size: 0.9rem;">
+                    <strong>To continue right now:</strong> You can use your own free Google Gemini API key. It takes 30 seconds to get one!
+                </p>
+                <div class="modal-actions" style="margin-top: 20px;">
+                    <a href="https://aistudio.google.com/app/apikey" target="_blank" class="btn btn-text" style="text-decoration: none;">Get Free API Key</a>
+                    <button id="open-settings-from-limit-btn" class="btn btn-primary">Enter API Key</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
